@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>請求書と集計表の差額をExcelでチェックする見本｜あおあし</title>
+<meta name="description" content="請求書と集計表の差額をExcelで記録する「3欄検算」の見本です。差額・根拠にした欄・次にすることの3欄で記録する形と、入力例・結果例、できること・できないことを示します。">
+<meta name="theme-color" content="#07090c">
+<link rel="canonical" href="https://aoashi.github.io/kensan/sagaku-check.html">
+<!-- Google Analytics（差し替え・削除禁止：計測IDは全バージョン共通） -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ED2CZMLZZP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ED2CZMLZZP');
+</script>
+<style>
+  :root {
+    --bg:#07090c; --fg:#f5f7fa; --sub:#9aa3ad; --line:rgba(255,255,255,.09);
+    --glow-a:#3aa7e0; --glow-b:#1c2f7a;
+    --wrap:1120px; --pad:24px;
+  }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; background:var(--bg); color:var(--fg);
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;
+    font-size:15.5px; line-height:1.9; -webkit-font-smoothing:antialiased;
+  }
+  a { color:inherit; text-decoration:none; }
+  :focus-visible { outline:2px solid var(--glow-a); outline-offset:4px; border-radius:6px; }
+  .wrap { max-width:var(--wrap); margin:0 auto; padding-inline:var(--pad); }
+  .bar { border-bottom:1px solid var(--line); }
+  .bar .wrap { display:flex; align-items:center; justify-content:space-between; height:64px; }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:700; font-size:15px; letter-spacing:.04em; }
+  .brand img { width:28px; height:28px; border-radius:7px; background:#fff; }
+  .tlink { display:inline-flex; align-items:center; gap:6px; font-size:13.5px; font-weight:600; }
+
+  .hero {
+    padding:72px 0; border-bottom:1px solid var(--line);
+    background:radial-gradient(ellipse at 60% 0%, color-mix(in srgb,var(--glow-a) 14%,transparent), color-mix(in srgb,var(--glow-b) 20%,transparent) 45%, transparent 76%);
+  }
+  h1, h2, h3, p { margin:0; }
+  h1 { max-width:18em; font-size:clamp(34px,6vw,60px); font-weight:800; line-height:1.18; letter-spacing:-.02em; overflow-wrap:anywhere; }
+  h2 { margin-top:16px; font-size:clamp(24px,4vw,38px); font-weight:800; line-height:1.3; letter-spacing:-.02em; }
+  h3 { margin-top:24px; font-size:18px; line-height:1.5; }
+  p, dl, ol, .points { max-width:43em; color:var(--sub); }
+  h1 + p, h2 + p { margin-top:24px; }
+  p + p, ol, dl, .points { margin-top:16px; }
+  dt, strong { color:var(--fg); }
+  dt { font-weight:700; }
+  dd { margin:0 0 12px; }
+  ol, .points { padding-left:1.5em; }
+  ol li + li, .points li + li { margin-top:8px; }
+  .label { display:block; font-size:12px; font-weight:500; letter-spacing:.22em; color:var(--sub); line-height:1.6; }
+  .sec { padding:64px 0; border-bottom:1px solid var(--line); }
+
+  .table-scroll { margin-top:16px; overflow-x:auto; }
+  table { width:100%; min-width:36rem; border-collapse:collapse; text-align:left; }
+  th, td { padding:14px 16px; border:1px solid var(--line); vertical-align:top; }
+  thead { background:#0c0f14; }
+  tbody th { white-space:nowrap; }
+  td { color:var(--sub); }
+
+  .rows { list-style:none; margin:24px 0 0; padding:0; border-top:1px solid var(--line); }
+  .row { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:16px; padding:20px 4px; border-bottom:1px solid var(--line); font-weight:700; line-height:1.5; }
+  .row:hover { background:rgba(255,255,255,.025); }
+  .ar { color:var(--sub); }
+  footer .wrap { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 24px; padding-top:32px; padding-bottom:48px; font-size:12.5px; color:var(--sub); }
+  footer a { text-decoration:underline; text-underline-offset:3px; }
+  footer a:hover { color:var(--fg); }
+
+  @media (min-width:760px) {
+    :root { --pad:40px; }
+    .hero { padding:120px 0 96px; }
+    .sec { padding:104px 0; }
+    .row { padding:24px 8px; }
+  }
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <span class="brand"><img src="https://aoashi.github.io/icon-goma.png" alt="" width="28" height="28">あおあし</span>
+    <a class="tlink" href="https://aoashi.github.io/">公式サイトへ <span class="ar" aria-hidden="true">→</span></a>
+  </div>
+</header>
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <h1>請求書と集計表の差額をExcelでチェックする見本</h1>
+      <p>請求書と集計表に差額が出たとき、その場で「何が・いくら・どう違ったか」をExcelに残す記録の形が「3欄検算」です。このページの数字はすべて説明用の例です。</p>
+    </div>
+  </div>
+  <section class="sec" aria-labelledby="columns">
+    <div class="wrap">
+      <span class="label">COLUMNS</span>
+      <h2 id="columns">差額・根拠・次にすることを1行に書く</h2>
+      <dl>
+        <dt>差額</dt>
+        <dd>何の金額が、請求書と比べていくら多いか、少ないかを書きます。</dd>
+        <dt>根拠にした欄・記録</dt>
+        <dd>判断に使った欄の名前と、金額や件数を照合して分かったことを書きます。</dd>
+        <dt>次にすること</dt>
+        <dd>確認や修正、再集計など、次の作業を書きます。</dd>
+      </dl>
+    </div>
+  </section>
+  <section class="sec" aria-labelledby="example">
+    <div class="wrap">
+      <span class="label">EXAMPLE</span>
+      <h2 id="example">入力例と結果例</h2>
+      <p id="example-note">差額がある場合の入力例と、一致した場合の結果例です。いずれも説明用の例です。</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-labelledby="example">
+        <table aria-describedby="example-note">
+          <thead>
+            <tr>
+              <th scope="col">差額</th>
+              <th scope="col">根拠にした欄・記録</th>
+              <th scope="col">次にすること</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">消費税が1,000円多い</th>
+              <td>集計表の消費税欄。税込110,000円に10%を再計算していた</td>
+              <td>請求書の税込表記を確認し、再計算を取り消す</td>
+            </tr>
+            <tr>
+              <th scope="row">消費税が1,000円少ない</th>
+              <td>請求書は3件、集計表は2行。消費税1,000円の請求書が未入力</td>
+              <td>抜けていた行を追加して再集計する</td>
+            </tr>
+            <tr>
+              <th scope="row">0円（一致）</th>
+              <td>請求書と集計表の消費税欄が一致</td>
+              <td>締め処理へ進む</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+  <section class="sec" aria-labelledby="scope">
+    <div class="wrap">
+      <span class="label">SCOPE</span>
+      <h2 id="scope">3欄検算でできること・できないこと</h2>
+      <h3>できること</h3>
+      <ul class="points">
+        <li>差額が出た事実と、その大きさを残せます。</li>
+        <li>原因を探す範囲を絞る起点になります。</li>
+        <li>次の締めで見返し、同じズレを繰り返さないための材料になります。</li>
+      </ul>
+      <h3>できないこと</h3>
+      <ul class="points">
+        <li>消費税の計算は行いません。計算にはExcelの計算式や会計ソフトを使います。</li>
+        <li>請求書の内容が正しいかどうかまでは保証しません。</li>
+        <li>差額の原因は自動で特定できません。請求書と集計表を突き合わせて確認します。</li>
+      </ul>
+    </div>
+  </section>
+  <section class="sec" aria-labelledby="related">
+    <div class="wrap">
+      <span class="label">RELATED</span>
+      <h2 id="related">関連記事</h2>
+      <ul class="rows">
+        <li><a class="row" href="shohizei-awanai.html">請求書と集計表の消費税が合わないとき、最初に見る欄<span class="ar" aria-hidden="true">→</span></a></li>
+        <li><a class="row" href="https://note.com/boroffu/n/n94f702a25577">消費税を2回足してしまうケースを、金額つきで詳しく書いたnote記事<span class="ar" aria-hidden="true">→</span></a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <a href="https://aoashi.github.io/legal.html">特定商取引法に基づく表記</a>
+    <span>© 2026 あおあし</span>
+  </div>
+</footer>
+</body>
+</html>
