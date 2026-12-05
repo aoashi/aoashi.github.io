@@ -111,6 +111,7 @@
       <span class="label">EXAMPLE</span>
       <h2 id="example">入力例と結果例</h2>
       <p id="example-note">差額がある場合の入力例と、一致した場合の結果例です。いずれも説明用の例です。</p>
+      <p>差額が0円でも、1件の抜けと別の1件の二重計上が相殺されている場合があります。合計だけでは分からないため、締め処理へ進む前に請求書番号ごとの抜け・重複を確認します。</p>
       <div class="table-scroll" tabindex="0" role="region" aria-labelledby="example">
         <table aria-describedby="example-note">
           <thead>
@@ -133,8 +134,8 @@
             </tr>
             <tr>
               <th scope="row">0円（一致）</th>
-              <td>請求書と集計表の消費税欄が一致</td>
-              <td>締め処理へ進む</td>
+              <td>請求書番号ごとに抜け・重複がないことを確認し、請求書と集計表の消費税欄が一致</td>
+              <td>請求書番号の抜け・重複確認が済んでから締め処理へ進む</td>
             </tr>
           </tbody>
         </table>
